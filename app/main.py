@@ -32,3 +32,9 @@ app = FastAPI(
 )
 
 app.include_router(support_router)
+
+
+@app.get("/health")
+def health_check():
+    """Health check endpoint for deployment platforms."""
+    return {"status": "ok"}
