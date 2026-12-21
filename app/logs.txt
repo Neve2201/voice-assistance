@@ -1,0 +1,8 @@
+2026-12-18 20:46:00 | INFO     | neve.device | No compatible CUDA GPU detected. Selected device: cpu | PyTorch 2.11.0+cpu
+2026-12-18 20:47:36 | INFO     | neve.device | No compatible CUDA GPU detected. Selected device: cpu | PyTorch 2.11.0+cpu
+2026-12-18 20:47:39 | WARNING  | neve.speech.audio_processor | Failed to decode audio bytes: Error opening <_io.BytesIO object at 0x0000020FF44129D0>: Format not recognised.
+2026-12-18 20:47:39 | WARNING  | neve.speech.language_detection | Unsupported language requested or detected: fr
+2026-12-18 20:47:39 | WARNING  | neve.speech.language_detection | Unsupported language requested or detected: fr
+2026-12-18 20:47:44 | INFO     | neve.speech.tts | TTS completed in 4.49s | lang=en | voice=en-US-AriaNeural | bytes=15408
+2026-12-18 20:47:45 | INFO     | neve.speech.tts | TTS completed in 0.94s | lang=hi | voice=hi-IN-SwaraNeural | bytes=26640
+2026-12-18 20:47:45 | INFO     | neve.test | Test log entry

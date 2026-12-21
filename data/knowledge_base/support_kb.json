@@ -1,0 +1,50 @@
+[
+  {
+    "id": "kb_001",
+    "category": "order_status",
+    "title": "Order Tracking and Status",
+    "content": "Customers can track their order using the 6-to-12 character Order ID (for example, ORD123456) on the Orders page. Note that this AI assistant does not have direct access to live customer account databases; for real-time personal order lookups, please check your confirmation email or contact a human support agent."
+  },
+  {
+    "id": "kb_002",
+    "category": "delivery_info",
+    "title": "Delivery Timelines and Shipping",
+    "content": "Standard delivery takes 3 to 5 business days across major cities and 5 to 7 business days for remote areas. Express delivery takes 1 to 2 business days and is available for an additional fee at checkout. Free standard shipping is provided on orders above $50 or 2000 INR."
+  },
+  {
+    "id": "kb_003",
+    "category": "return_policy",
+    "title": "30-Day Return and Exchange Policy",
+    "content": "Items can be returned or exchanged within 30 days of delivery if they are unused, in original packaging, and accompanied by the receipt or order confirmation. Damaged or defective items qualify for a free pickup and immediate replacement."
+  },
+  {
+    "id": "kb_004",
+    "category": "refund_policy",
+    "title": "Refund Processing and Cancellations",
+    "content": "Once a returned item is received and inspected, refunds are processed within 5 to 7 business days to the original payment method. Orders can be cancelled free of charge within 2 hours of placement before dispatch."
+  },
+  {
+    "id": "kb_005",
+    "category": "account_help",
+    "title": "Account and Password Assistance",
+    "content": "To reset a forgotten password, click 'Forgot Password' on the login screen and follow the verification link sent to your registered email. For security reasons, this assistant cannot view or modify account credentials."
+  },
+  {
+    "id": "kb_006",
+    "category": "product_info",
+    "title": "Product Warranty and Availability",
+    "content": "All electronics include a standard 1-year manufacturer warranty covering hardware defects. Extended 2-year protection plans can be purchased at checkout. Out-of-stock items typically restock within 7 to 10 business days."
+  },
+  {
+    "id": "kb_007",
+    "category": "troubleshooting",
+    "title": "Device Troubleshooting Basics",
+    "content": "If a device is not powering on or responding, ensure it is charged for at least 30 minutes using the original cable, then perform a 10-second hard reset by holding the power button. If the issue persists, initiate a warranty claim."
+  },
+  {
+    "id": "kb_008",
+    "category": "hindi_support",
+    "title": "ग्राहक सहायता और नीतियाँ (Hindi Support Summary)",
+    "content": "मानक डिलीवरी में 3 से 5 कार्यदिवस लगते हैं और एक्सप्रेस डिलीवरी 1 से 2 कार्यदिवस में होती है। उत्पाद डिलीवरी के 30 दिनों के भीतर मूल पैकेजिंग में वापस या बदले जा सकते हैं। रिफंड 5 से 7 कार्यदिवसों में मूल भुगतान माध्यम में जमा किया जाता है। सभी इलेक्ट्रॉनिक उत्पादों पर 1 वर्ष की मानक वारंटी है।"
+  }
+]

@@ -1,0 +1,95 @@
+2026-12-18 20:47:55 | INFO     | neve.device | No compatible CUDA GPU detected. Selected device: cpu | PyTorch 2.11.0+cpu
+2026-12-18 20:47:55 | INFO     | neve.rag.document_loader | Loaded 8 knowledge base chunks from support_kb.json
+2026-12-18 20:47:55 | INFO     | neve.rag.embeddings | Loading embedding model 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2' on device='cpu'
+2026-12-18 21:31:39 | INFO     | neve.device | No compatible CUDA GPU detected. Selected device: cpu | PyTorch 2.11.0+cpu
+2026-12-18 21:31:39 | INFO     | neve.rag.document_loader | Loaded 8 knowledge base chunks from support_kb.json
+2026-12-18 21:31:39 | INFO     | neve.rag.embeddings | Loading embedding model 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2' on device='cpu'
+2026-12-18 21:33:52 | INFO     | neve.device | No compatible CUDA GPU detected. Selected device: cpu | PyTorch 2.11.0+cpu
+2026-12-18 21:33:53 | INFO     | neve.rag.document_loader | Loaded 8 knowledge base chunks from support_kb.json
+2026-12-18 21:33:53 | INFO     | neve.rag.embeddings | Loading embedding model 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2' on device='cpu'
+2026-12-18 21:34:01 | ERROR    | neve.rag.embeddings | Failed to load embedding model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 does not appear to have a file named pytorch_model.bin or model.safetensors.
+2026-12-18 21:34:01 | INFO     | neve.rag.document_loader | Loaded 8 knowledge base chunks from support_kb.json
+2026-12-18 21:34:01 | INFO     | neve.rag.document_loader | Loaded 8 knowledge base chunks from support_kb.json
+2026-12-18 21:34:01 | INFO     | neve.rag.embeddings | Loading embedding model 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2' on device='cpu'
+2026-12-18 21:34:01 | ERROR    | neve.rag.embeddings | Failed to load embedding model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 does not appear to have a file named pytorch_model.bin or model.safetensors.
+2026-12-18 21:34:01 | WARNING  | neve.speech.audio_processor | Failed to decode audio bytes: Error opening <_io.BytesIO object at 0x000002726AEED4E0>: Format not recognised.
+2026-12-18 21:34:01 | WARNING  | neve.speech.language_detection | Unsupported language requested or detected: fr
+2026-12-18 21:34:01 | WARNING  | neve.speech.language_detection | Unsupported language requested or detected: fr
+2026-12-18 21:34:02 | INFO     | neve.speech.tts | TTS completed in 0.83s | lang=en | voice=en-US-AriaNeural | bytes=15408
+2026-12-18 21:34:03 | INFO     | neve.speech.tts | TTS completed in 1.08s | lang=hi | voice=hi-IN-SwaraNeural | bytes=26640
+2026-12-18 21:34:03 | INFO     | neve.test | Test log entry
+2026-12-18 21:34:19 | INFO     | neve.device | No compatible CUDA GPU detected. Selected device: cpu | PyTorch 2.11.0+cpu
+2026-12-18 21:34:20 | INFO     | neve.rag.document_loader | Loaded 8 knowledge base chunks from support_kb.json
+2026-12-18 21:34:20 | INFO     | neve.rag.embeddings | Loading embedding model 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2' on device='cpu'
+2026-12-18 21:34:28 | WARNING  | neve.rag.embeddings | SentenceTransformer unavailable locally (sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 does not appear to have a file named pytorch_model.bin or model.safetensors.); falling back to TF-IDF embeddings.
+2026-12-18 21:34:28 | INFO     | neve.rag.retriever | Built FAISS index with 8 chunks in 8.03s
+2026-12-18 21:34:28 | INFO     | neve.ai.response_generator | Loading local LLM 'google/flan-t5-small' on device='cpu'
+2026-12-18 21:34:28 | WARNING  | neve.ai.response_generator | Local LLM unavailable (We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.); using grounded extractive fallback.
+2026-12-18 21:34:28 | INFO     | neve.rag.document_loader | Loaded 8 knowledge base chunks from support_kb.json
+2026-12-18 21:34:28 | INFO     | neve.rag.document_loader | Loaded 8 knowledge base chunks from support_kb.json
+2026-12-18 21:34:28 | INFO     | neve.rag.retriever | Built FAISS index with 8 chunks in 0.00s
+2026-12-18 21:34:28 | WARNING  | neve.speech.audio_processor | Failed to decode audio bytes: Error opening <_io.BytesIO object at 0x0000026F72F8F970>: Format not recognised.
+2026-12-18 21:34:28 | WARNING  | neve.speech.language_detection | Unsupported language requested or detected: fr
+2026-12-18 21:34:28 | WARNING  | neve.speech.language_detection | Unsupported language requested or detected: fr
+2026-12-18 21:34:29 | INFO     | neve.speech.tts | TTS completed in 0.87s | lang=en | voice=en-US-AriaNeural | bytes=15408
+2026-12-18 21:34:30 | INFO     | neve.speech.tts | TTS completed in 1.18s | lang=hi | voice=hi-IN-SwaraNeural | bytes=26640
+2026-12-18 21:34:30 | INFO     | neve.test | Test log entry
+2026-12-18 21:41:35 | INFO     | neve.device | No compatible CUDA GPU detected. Selected device: cpu | PyTorch 2.11.0+cpu
+2026-12-18 21:41:36 | INFO     | neve.main | Starting Multilingual Voice AI Customer Support | env=development | device=cpu
+2026-12-18 21:42:40 | INFO     | neve.speech.asr | Loading faster-whisper model='base' on device='cpu' compute_type='int8'
+2026-12-18 21:46:21 | INFO     | neve.speech.asr | faster-whisper model loaded in 220.70s
+2026-12-18 21:46:27 | INFO     | neve.speech.asr | ASR completed in 5.82s | lang=en (0.31) | chars=5
+2026-12-18 21:46:27 | INFO     | neve.rag.document_loader | Loaded 8 knowledge base chunks from support_kb.json
+2026-12-18 21:46:27 | INFO     | neve.rag.embeddings | Loading embedding model 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2' on device='cpu'
+2026-12-18 21:46:40 | WARNING  | neve.rag.embeddings | SentenceTransformer unavailable locally (sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 does not appear to have a file named pytorch_model.bin or model.safetensors.); falling back to TF-IDF embeddings.
+2026-12-18 21:46:40 | INFO     | neve.rag.retriever | Built FAISS index with 8 chunks in 13.54s
+2026-12-18 21:46:45 | INFO     | neve.speech.asr | ASR completed in 4.83s | lang=en (0.31) | chars=18
+2026-12-18 21:46:46 | INFO     | neve.speech.tts | TTS completed in 6.08s | lang=en | voice=en-US-AriaNeural | bytes=56880
+2026-12-18 21:46:47 | INFO     | neve.speech.tts | TTS completed in 1.78s | lang=en | voice=en-US-AriaNeural | bytes=56880
+2026-12-18 21:46:57 | INFO     | neve.speech.asr | ASR completed in 3.37s | lang=en (0.31) | chars=18
+2026-12-18 21:46:57 | INFO     | neve.ai.response_generator | Loading local LLM 'google/flan-t5-small' on device='cpu'
+2026-12-18 21:46:57 | WARNING  | neve.ai.response_generator | Local LLM unavailable (We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.); using grounded extractive fallback.
+2026-12-18 21:47:00 | INFO     | neve.speech.tts | TTS completed in 2.79s | lang=en | voice=en-US-AriaNeural | bytes=91440
+2026-12-18 21:49:18 | INFO     | neve.speech.asr | ASR completed in 2.53s | lang=en (0.42) | chars=49
+2026-12-18 21:49:20 | INFO     | neve.speech.tts | TTS completed in 1.92s | lang=en | voice=en-US-AriaNeural | bytes=93456
+2026-12-18 21:49:56 | INFO     | neve.speech.asr | ASR completed in 2.61s | lang=en (0.60) | chars=40
+2026-12-18 21:49:58 | INFO     | neve.speech.tts | TTS completed in 2.61s | lang=en | voice=en-US-AriaNeural | bytes=122256
+2026-12-18 22:18:09 | INFO     | neve.device | No compatible CUDA GPU detected. Selected device: cpu | PyTorch 2.11.0+cpu
+2026-12-18 22:18:10 | INFO     | neve.main | Starting Multilingual Voice AI Customer Support | env=development | device=cpu
+2026-12-18 22:18:58 | INFO     | neve.rag.document_loader | Loaded 8 knowledge base chunks from support_kb.json
+2026-12-18 22:18:58 | INFO     | neve.rag.embeddings | Loading embedding model 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2' on device='cpu'
+2026-12-18 22:19:19 | WARNING  | neve.rag.embeddings | SentenceTransformer unavailable locally (sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 does not appear to have a file named pytorch_model.bin or model.safetensors.); falling back to TF-IDF embeddings.
+2026-12-18 22:19:19 | INFO     | neve.rag.retriever | Built FAISS index with 8 chunks in 20.66s
+2026-12-18 22:19:19 | INFO     | neve.ai.response_generator | Loading local LLM 'google/flan-t5-small' on device='cpu'
+2026-12-18 22:19:19 | WARNING  | neve.ai.response_generator | Local LLM unavailable (We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.); using grounded extractive fallback.
+2026-12-18 22:19:19 | INFO     | neve.speech.asr | Loading faster-whisper model='small' on device='cpu' compute_type='int8'
+2026-12-18 22:19:24 | INFO     | neve.speech.asr | faster-whisper model loaded in 4.37s
+2026-12-18 22:19:32 | INFO     | neve.speech.asr | ASR completed in 8.16s | lang=en (0.62) | chars=27
+2026-12-18 22:19:33 | INFO     | neve.speech.tts | TTS completed in 1.38s | lang=en | voice=en-US-AriaNeural | bytes=37584
+2026-12-21 17:43:31 | INFO     | neve.device | No compatible CUDA GPU detected. Selected device: cpu | PyTorch 2.16.0+cpu
+2026-12-21 17:43:33 | INFO     | neve.main | Starting Multilingual Voice AI Customer Support | env=development | device=cpu
+2026-12-21 18:01:14 | INFO     | neve.rag.document_loader | Loaded 8 knowledge base chunks from support_kb.json
+2026-12-21 18:01:14 | INFO     | neve.rag.embeddings | Loading embedding model 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2' on device='cpu'
+2026-12-21 18:01:24 | WARNING  | neve.rag.embeddings | SentenceTransformer unavailable locally (We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.); falling back to TF-IDF embeddings.
+2026-12-21 18:01:24 | INFO     | neve.rag.retriever | Built FAISS index with 8 chunks in 9.86s
+2026-12-21 18:01:24 | INFO     | neve.ai.response_generator | Loading local LLM 'google/flan-t5-small' on device='cpu'
+2026-12-21 18:01:24 | WARNING  | neve.ai.response_generator | Local LLM unavailable (We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.); using grounded extractive fallback.
+2026-12-21 18:06:13 | INFO     | neve.device | No compatible CUDA GPU detected. Selected device: cpu | PyTorch 2.16.0+cpu
+2026-12-21 18:06:13 | INFO     | neve.rag.document_loader | Loaded 8 knowledge base chunks from support_kb.json
+2026-12-21 18:06:13 | INFO     | neve.rag.embeddings | Loading embedding model 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2' on device='cpu'
+2026-12-21 18:06:20 | WARNING  | neve.rag.embeddings | SentenceTransformer unavailable locally (We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.); falling back to TF-IDF embeddings.
+2026-12-21 18:06:20 | INFO     | neve.rag.retriever | Built FAISS index with 8 chunks in 7.02s
+2026-12-21 18:13:47 | INFO     | neve.device | No compatible CUDA GPU detected. Selected device: cpu | PyTorch 2.16.0+cpu
+2026-12-21 18:13:48 | INFO     | neve.main | Starting Multilingual Voice AI Customer Support | env=development | device=cpu
+2026-12-21 18:19:55 | INFO     | neve.rag.document_loader | Loaded 8 knowledge base chunks from support_kb.json
+2026-12-21 18:19:55 | INFO     | neve.rag.embeddings | Loading embedding model 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2' on device='cpu'
+2026-12-21 18:20:06 | INFO     | neve.rag.embeddings | Embedding model loaded in 10.33s
+2026-12-21 18:20:06 | INFO     | neve.rag.retriever | Built FAISS index with 8 chunks in 10.85s
+2026-12-21 18:20:06 | INFO     | neve.ai.response_generator | Loading local LLM 'google/flan-t5-small' on device='cpu'
+2026-12-21 18:20:07 | INFO     | neve.ai.response_generator | Local LLM loaded in 1.21s
