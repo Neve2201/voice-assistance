@@ -69,7 +69,7 @@ class KnowledgeRetriever:
         scores, indices = self._index.search(query_vec, k)
 
         threshold = (
-            0.05
+            0.01
             if os.getenv("USE_LIGHTWEIGHT_MODE", "false").lower() == "true"
             else settings.RAG_SCORE_THRESHOLD
         )
