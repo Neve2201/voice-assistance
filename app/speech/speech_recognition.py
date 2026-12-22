@@ -1,10 +1,14 @@
 """Multilingual Automatic Speech Recognition (ASR) using faster-whisper."""
 
+import io
+import os
 import time
 from dataclasses import dataclass
 from typing import Optional
 
+import httpx
 import numpy as np
+import soundfile as sf
 
 from app.config.settings import get_settings
 from app.core.device import DEVICE_INFO
@@ -71,6 +75,15 @@ class SpeechRecognizer:
         if language_hint is not None:
             language_hint = validate_supported_language(language_hint)
 
+        groq_api_key = os.getenv("GROQ_API_KEY")
+        if groq_api_key:
+            return self._transcribe_groq(
+                audio_array=audio_array,
+                duration_seconds=duration_seconds,
+                language_hint=language_hint,
+                api_key=groq_api_key,
+            )
+
         model = self._load_model()
         start = time.perf_counter()
         try:
@@ -98,6 +111,53 @@ class SpeechRecognizer:
             )
         except Exception as exc:
             logger.error(f"ASR transcription failed: {exc}")
+            raise SpeechRecognitionError(f"ASR transcription failed: {exc}") from exc
+
+    def _transcribe_groq(
+        self,
+        audio_array: np.ndarray,
+        duration_seconds: float,
+        language_hint: Optional[str],
+        api_key: str,
+    ) -> TranscriptionResult:
+        """Transcribe audio via Groq's Whisper API to avoid local model RAM usage."""
+        start = time.perf_counter()
+        buf = io.BytesIO()
+        sf.write(buf, audio_array, 16000, format="WAV")
+        buf.seek(0)
+
+        data = {"model": "whisper-large-v3-turbo", "response_format": "verbose_json"}
+        if language_hint:
+            data["language"] = language_hint
+
+        try:
+            resp = httpx.post(
+                "https://api.groq.com/openai/v1/audio/transcriptions",
+                headers={"Authorization": f"Bearer {api_key}"},
+                data=data,
+                files={"file": ("audio.wav", buf, "audio/wav")},
+                timeout=30.0,
+            )
+            resp.raise_for_status()
+            payload = resp.json()
+            transcript = (payload.get("text") or "").strip()
+            detected_lang = language_hint or payload.get("language", "en")
+            if detected_lang not in ("en", "hi"):
+                detected_lang = "en"
+            elapsed = time.perf_counter() - start
+            logger.info(
+                f"Groq ASR completed in {elapsed:.2f}s | lang={detected_lang} | chars={len(transcript)}"
+            )
+            return TranscriptionResult(
+                text=transcript,
+                language=detected_lang,
+                language_probability=1.0,
+                duration_seconds=round(duration_seconds, 3),
+                inference_time_seconds=round(elapsed, 3),
+            )
+        except Exception as exc:
+            logger.error(f"Groq ASR transcription failed: {exc}")
+            raise SpeechRecognitionError(f"Groq ASR transcription failed: {exc}") from exc
             raise SpeechRecognitionError(f"Transcription failed: {exc}") from exc
 
 
