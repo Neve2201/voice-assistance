@@ -1,5 +1,6 @@
 """FAISS vector retriever with source attribution."""
 
+import os
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -67,11 +68,16 @@ class KnowledgeRetriever:
         query_vec = get_embedding_model().encode([query])
         scores, indices = self._index.search(query_vec, k)
 
+        threshold = (
+            0.05
+            if os.getenv("USE_LIGHTWEIGHT_MODE", "false").lower() == "true"
+            else settings.RAG_SCORE_THRESHOLD
+        )
         results: List[RetrievedDocument] = []
         for score, idx in zip(scores[0], indices[0]):
             if idx < 0 or idx >= len(self._chunks):
                 continue
-            if float(score) < settings.RAG_SCORE_THRESHOLD:
+            if float(score) < threshold:
                 continue
             chunk = self._chunks[idx]
             results.append(
