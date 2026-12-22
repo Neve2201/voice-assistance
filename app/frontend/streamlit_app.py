@@ -14,10 +14,9 @@ if not _api_host.startswith(("http://", "https://")):
 API_BASE = f"{_api_host}/api/v1"
 
 st.set_page_config(
-    page_title="Neve · Voice AI Support",
-    page_icon="🎙️",
+    page_title="Neve - Voice AI Support",
     layout="centered",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 st.markdown(
@@ -32,7 +31,7 @@ st.markdown(
         color: #f8fafc;
     }
     .hero-title {
-        font-size: 1.5rem;
+        font-size: 1.45rem;
         font-weight: 700;
         margin: 0 0 0.25rem 0;
     }
@@ -59,8 +58,8 @@ st.markdown(
 st.markdown(
     """
     <div class="hero-box">
-        <div class="hero-title">🎙️ Multilingual Voice AI Support</div>
-        <p class="hero-sub">Ask by voice or text in <b>English (en)</b> or <b>Hindi (hi)</b> — powered by RAG &amp; Whisper.</p>
+        <div class="hero-title">Multilingual Voice AI Support</div>
+        <p class="hero-sub">Ask by voice or text in <b>English (en)</b> or <b>Hindi (hi)</b>.</p>
     </div>
     """,
     unsafe_allow_html=True,
@@ -89,8 +88,8 @@ def _send_text_query(query: str, language_choice: str) -> None:
                         "role": "user",
                         "content": payload["query_text"],
                         "badges": [
-                            f"🌐 {payload['detected_language'].upper()}",
-                            f"🎯 {payload['intent']}",
+                            f"Lang: {payload['detected_language'].upper()}",
+                            f"Intent: {payload['intent']}",
                         ],
                     }
                 )
@@ -98,7 +97,50 @@ def _send_text_query(query: str, language_choice: str) -> None:
                     {
                         "role": "assistant",
                         "content": payload["answer_text"],
-                        "badges": [f"⚡ {payload['latency_ms']} ms"],
+                        "badges": [f"{payload['latency_ms']} ms"],
+                        "sources": payload.get("sources", []),
+                    }
+                )
+                st.rerun()
+            else:
+                st.error(f"API Error ({resp.status_code}): {resp.text}")
+        except Exception as exc:
+            st.error(f"Connection error: {exc}")
+
+
+def _send_voice_query(audio_bytes_in: bytes, language_choice: str) -> None:
+    """Send a voice query to the backend and append the turn to session state."""
+    with st.spinner("Processing voice..."):
+        try:
+            files = {"audio": ("recording.wav", audio_bytes_in, "audio/wav")}
+            data = {
+                "session_id": st.session_state.session_id,
+                "language": language_choice,
+            }
+            resp = httpx.post(f"{API_BASE}/support/voice", data=data, files=files, timeout=120.0)
+            if resp.status_code == 200:
+                payload = resp.json()
+                st.session_state.messages.append(
+                    {
+                        "role": "user",
+                        "content": payload["query_text"] or "[Unclear speech]",
+                        "badges": [
+                            f"Lang: {payload['detected_language'].upper()}",
+                            f"Intent: {payload['intent']}",
+                        ],
+                    }
+                )
+                audio_bytes: Optional[bytes] = (
+                    base64.b64decode(payload["audio_base64"])
+                    if payload.get("audio_base64")
+                    else None
+                )
+                st.session_state.messages.append(
+                    {
+                        "role": "assistant",
+                        "content": payload["answer_text"],
+                        "badges": [f"{payload['latency_ms']} ms"],
+                        "audio_bytes": audio_bytes,
                         "sources": payload.get("sources", []),
                     }
                 )
@@ -110,13 +152,13 @@ def _send_text_query(query: str, language_choice: str) -> None:
 
 
 with st.sidebar:
-    st.header("⚙️ Controls")
+    st.header("Controls")
     language_choice = st.selectbox(
         "Language",
         options=["auto", "en", "hi"],
-        format_func=lambda x: {"auto": "🌐 Auto-detect", "en": "🇬🇧 English", "hi": "🇮🇳 Hindi"}[x],
+        format_func=lambda x: {"auto": "Auto-detect", "en": "English", "hi": "Hindi"}[x],
     )
-    if st.button("🗑️ Reset Conversation", use_container_width=True):
+    if st.button("Reset Conversation", use_container_width=True):
         try:
             httpx.delete(f"{API_BASE}/support/history/{st.session_state.session_id}", timeout=10.0)
         except Exception:
@@ -124,50 +166,6 @@ with st.sidebar:
         st.session_state.session_id = str(uuid.uuid4())
         st.session_state.messages = []
         st.rerun()
-
-    st.divider()
-    st.subheader("🎙️ Voice Input")
-    audio_value = st.audio_input("Record your question")
-    if audio_value is not None and st.button("Send Voice Query", type="primary", use_container_width=True):
-        with st.spinner("Processing voice (ASR → NLP → RAG → TTS)..."):
-            try:
-                files = {"audio": ("recording.wav", audio_value.getvalue(), "audio/wav")}
-                data = {
-                    "session_id": st.session_state.session_id,
-                    "language": language_choice,
-                }
-                resp = httpx.post(f"{API_BASE}/support/voice", data=data, files=files, timeout=120.0)
-                if resp.status_code == 200:
-                    payload = resp.json()
-                    st.session_state.messages.append(
-                        {
-                            "role": "user",
-                            "content": payload["query_text"] or "[Unclear speech]",
-                            "badges": [
-                                f"🌐 {payload['detected_language'].upper()}",
-                                f"🎯 {payload['intent']}",
-                            ],
-                        }
-                    )
-                    audio_bytes: Optional[bytes] = (
-                        base64.b64decode(payload["audio_base64"])
-                        if payload.get("audio_base64")
-                        else None
-                    )
-                    st.session_state.messages.append(
-                        {
-                            "role": "assistant",
-                            "content": payload["answer_text"],
-                            "badges": [f"⚡ {payload['latency_ms']} ms"],
-                            "audio_bytes": audio_bytes,
-                            "sources": payload.get("sources", []),
-                        }
-                    )
-                    st.rerun()
-                else:
-                    st.error(f"API Error ({resp.status_code}): {resp.text}")
-            except Exception as exc:
-                st.error(f"Connection error: {exc}")
 
     st.divider()
     st.caption(f"Session: `{st.session_state.session_id[:8]}`")
@@ -188,8 +186,7 @@ if not st.session_state.messages:
 
 # Conversation history
 for msg in st.session_state.messages:
-    avatar = "🧑" if msg["role"] == "user" else "🤖"
-    with st.chat_message(msg["role"], avatar=avatar):
+    with st.chat_message(msg["role"]):
         st.write(msg["content"])
         if msg.get("badges"):
             badges_html = "".join(f'<span class="badge">{b}</span>' for b in msg["badges"])
@@ -199,8 +196,11 @@ for msg in st.session_state.messages:
         if msg.get("sources"):
             with st.expander("Sources"):
                 for src in msg["sources"]:
-                    st.caption(f"• **{src.get('title', 'Doc')}** (score: {src.get('score', 0)})")
+                    st.caption(f"- **{src.get('title', 'Doc')}** (score: {src.get('score', 0)})")
 
-text_query = st.chat_input("Type your support question in English or Hindi...")
-if text_query:
-    _send_text_query(text_query, language_choice)
+prompt = st.chat_input("Ask any query", accept_audio=True)
+if prompt:
+    if getattr(prompt, "audio", None):
+        _send_voice_query(prompt.audio.getvalue(), language_choice)
+    elif getattr(prompt, "text", None):
+        _send_text_query(prompt.text, language_choice)
