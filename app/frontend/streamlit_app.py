@@ -1,12 +1,16 @@
 """Streamlit frontend for the Multilingual Voice-Based AI Customer Support Assistant."""
 
 import base64
+import os
 import uuid
 
 import httpx
 import streamlit as st
 
-API_BASE = "http://127.0.0.1:8000/api/v1"
+_api_host = os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
+if not _api_host.startswith(("http://", "https://")):
+    _api_host = f"https://{_api_host}"
+API_BASE = f"{_api_host}/api/v1"
 
 st.set_page_config(page_title="Multilingual Voice AI Customer Support", layout="centered")
 st.title("Multilingual Voice AI Customer Support")
