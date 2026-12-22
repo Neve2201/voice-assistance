@@ -1,5 +1,6 @@
 """Multilingual embedding generation using SentenceTransformers on centralized DEVICE."""
 
+import os
 import time
 from typing import Any, List, Optional
 
@@ -24,6 +25,16 @@ class EmbeddingModel:
     def _load_model(self):
         if self._model is not None or self._use_tfidf:
             return self._model
+
+        if os.getenv("USE_LIGHTWEIGHT_MODE", "false").lower() == "true":
+            from sklearn.feature_extraction.text import TfidfVectorizer
+
+            logger.info("USE_LIGHTWEIGHT_MODE=true; using TF-IDF embeddings.")
+            self._tfidf = TfidfVectorizer(
+                analyzer="word", ngram_range=(1, 2), stop_words="english", max_features=384
+            )
+            self._use_tfidf = True
+            return None
 
         settings = get_settings()
         start = time.perf_counter()

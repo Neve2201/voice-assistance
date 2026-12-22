@@ -1,5 +1,6 @@
 """Grounded, multilingual AI response generation with local LLM and safe fallback."""
 
+import os
 import time
 from typing import Any, List, Optional
 
@@ -38,6 +39,9 @@ class ResponseGenerator:
         self._load_failed = False
 
     def _load_llm(self) -> bool:
+        if os.getenv("USE_LIGHTWEIGHT_MODE", "false").lower() == "true":
+            self._load_failed = True
+            return False
         if self._model is not None:
             return True
         if self._load_failed:
