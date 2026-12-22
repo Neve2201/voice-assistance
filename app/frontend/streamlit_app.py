@@ -49,6 +49,26 @@ st.markdown(
         font-size: 0.75rem;
         margin-right: 6px;
     }
+    .status-pill {
+        display: inline-block;
+        background: rgba(34, 197, 94, 0.15);
+        color: #4ade80;
+        border: 1px solid rgba(34, 197, 94, 0.35);
+        border-radius: 999px;
+        padding: 2px 10px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        float: right;
+    }
+    div.stButton > button {
+        border-radius: 10px;
+        border: 1px solid #334155;
+        transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    div.stButton > button:hover {
+        transform: translateY(-1px);
+        border-color: #60a5fa;
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -57,6 +77,7 @@ st.markdown(
 st.markdown(
     """
     <div class="hero-box">
+        <span class="status-pill">Live</span>
         <div class="hero-title">Multilingual Voice AI Support</div>
         <p class="hero-sub">Ask by voice or text in <b>English (en)</b> or <b>Hindi (hi)</b>.</p>
     </div>
