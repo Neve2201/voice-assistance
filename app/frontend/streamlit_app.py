@@ -16,7 +16,6 @@ API_BASE = f"{_api_host}/api/v1"
 st.set_page_config(
     page_title="Neve - Voice AI Support",
     layout="centered",
-    initial_sidebar_state="collapsed",
 )
 
 st.markdown(
@@ -151,14 +150,16 @@ def _send_voice_query(audio_bytes_in: bytes, language_choice: str) -> None:
             st.error(f"Connection error: {exc}")
 
 
-with st.sidebar:
-    st.header("Controls")
+ctrl_col1, ctrl_col2 = st.columns([3, 1])
+with ctrl_col1:
     language_choice = st.selectbox(
         "Language",
         options=["auto", "en", "hi"],
         format_func=lambda x: {"auto": "Auto-detect", "en": "English", "hi": "Hindi"}[x],
+        label_visibility="collapsed",
     )
-    if st.button("Reset Conversation", use_container_width=True):
+with ctrl_col2:
+    if st.button("Reset", use_container_width=True):
         try:
             httpx.delete(f"{API_BASE}/support/history/{st.session_state.session_id}", timeout=10.0)
         except Exception:
@@ -166,9 +167,6 @@ with st.sidebar:
         st.session_state.session_id = str(uuid.uuid4())
         st.session_state.messages = []
         st.rerun()
-
-    st.divider()
-    st.caption(f"Session: `{st.session_state.session_id[:8]}`")
 
 # Quick-start sample questions when conversation is empty
 if not st.session_state.messages:
